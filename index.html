@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaunchPage AI — Landing Page Copy Generator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0f; color: #f0f0f5; min-height: 100vh; }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 8px; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .tagline { font-size: 1.2rem; color: #a0a0b0; margin-bottom: 48px; }
+    .form-card { background: #16161f; border: 1px solid #2a2a3a; border-radius: 16px; padding: 32px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #d0d0e0; }
+    .subtitle { font-size: 0.85rem; color: #707080; margin-bottom: 16px; }
+    input, textarea, select { width: 100%; background: #1e1e2a; border: 1px solid #2a2a3a; border-radius: 8px; padding: 12px 16px; color: #f0f0f5; font-size: 1rem; margin-bottom: 20px; outline: none; transition: border-color 0.2s; }
+    input:focus, textarea:focus, select:focus { border-color: #6366f1; }
+    textarea { resize: vertical; min-height: 80px; }
+    select { cursor: pointer; }
+    button { width: 100%; background: linear-gradient(135deg, #6366f1, #7c3aed); color: white; border: none; border-radius: 10px; padding: 16px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .output { margin-top: 32px; background: #16161f; border: 1px solid #2a2a3a; border-radius: 16px; padding: 32px; display: none; }
+    .output h3 { color: #a855f7; margin-bottom: 16px; font-size: 1.1rem; }
+    .output-section { margin-bottom: 24px; }
+    .output-section h4 { color: #6366f1; font-size: 0.9rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .output-content { background: #1e1e2a; border-radius: 8px; padding: 16px; white-space: pre-wrap; font-size: 0.95rem; line-height: 1.6; }
+    .copy-btn { background: #1e1e2a; border: 1px solid #3a3a4a; color: #d0d0e0; padding: 10px 16px; font-size: 0.85rem; border-radius: 6px; cursor: pointer; margin-top: 8px; }
+    .copy-btn:hover { border-color: #6366f1; }
+    .pricing { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 48px 0; }
+    .price-card { background: #16161f; border: 1px solid #2a2a3a; border-radius: 16px; padding: 28px; text-align: center; }
+    .price-card.featured { border-color: #6366f1; }
+    .price-card h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .price { font-size: 2.5rem; font-weight: 700; color: #f0f0f5; }
+    .price span { font-size: 1rem; color: #707080; font-weight: 400; }
+    .price-card ul { list-style: none; margin: 16px 0; text-align: left; font-size: 0.9rem; color: #a0a0b0; }
+    .price-card li { padding: 6px 0; }
+    .price-card li::before { content: "✓ "; color: #6366f1; }
+    .error { background: #2a1a1a; border: 1px solid #5a2a2a; border-radius: 8px; padding: 16px; color: #f87171; margin-top: 16px; display: none; }
+    .loading { text-align: center; padding: 32px; color: #707080; display: none; }
+    .loading::after { content: "Generating..."; }
+    .footer { text-align: center; margin-top: 64px; color: #505060; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>LaunchPage AI</h1>
+    <p class="tagline">Turn your offer into a landing page — in 30 seconds.</p>
+
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>1 landing page</li>
+          <li>Basic copy</li>
+          <li>Copy to clipboard</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <h3>Pro</h3>
+        <div class="price">$29<span>/mo</span></div>
+        <ul>
+          <li>Unlimited generations</li>
+          <li>A/B variants</li>
+          <li>Export to HTML</li>
+          <li>Priority generation</li>
+        </ul>
+        <a href="https://buy.stripe.com/14AeVc0QE4lJ3F3836f3a00" style="color:#6366f1;font-size:0.9rem;">Subscribe →</a>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin: 32px 0;">
+      <a href="https://buy.stripe.com/dRm6oG0QEbObaa3r2IMf3a01" style="color:#a855f7;font-size:0.95rem;">Want HTML templates? Get the Template Pack for $49 →</a>
+    </div>
+
+    <div class="form-card">
+      <label>What do you sell?</label>
+      <p class="subtitle">Your product, service, or offer in a few words</p>
+      <input type="text" id="offer" placeholder="e.g. A 6-week fitness coaching program for busy dads">
+
+      <label>Who is it for?</label>
+      <p class="subtitle">Describe your ideal customer</p>
+      <textarea id="audience" placeholder="e.g. Fathers aged 35-50 who work desk jobs, want to get fit but can't commit to a gym"></textarea>
+
+      <label>What's the main benefit?</label>
+      <p class="subtitle">The #1 outcome they get</p>
+      <input type="text" id="benefit" placeholder="e.g. Lose 15 lbs and have more energy for their kids">
+
+      <label>Tone</label>
+      <select id="tone">
+        <option value="bold">Bold & Confident</option>
+        <option value="warm">Warm & Friendly</option>
+        <option value="professional">Professional & Trustworthy</option>
+        <option value="playful">Playful & Witty</option>
+      </select>
+
+      <button onclick="generateCopy()" id="generateBtn">Generate My Landing Page</button>
+
+      <div class="loading" id="loading"></div>
+      <div class="error" id="error"></div>
+    </div>
+
+    <div class="output" id="output">
+      <h3>Your Landing Page Copy</h3>
+      <div class="output-section">
+        <h4>Headline</h4>
+        <div class="output-content" id="headline"></div>
+      </div>
+      <div class="output-section">
+        <h4>Subheadline</h4>
+        <div class="output-content" id="subheadline"></div>
+      </div>
+      <div class="output-section">
+        <h4>Hero Section</h4>
+        <div class="output-content" id="hero"></div>
+        <button class="copy-btn" onclick="copySection('hero')">Copy</button>
+      </div>
+      <div class="output-section">
+        <h4>Value Props (3 bullets)</h4>
+        <div class="output-content" id="props"></div>
+        <button class="copy-btn" onclick="copySection('props')">Copy</button>
+      </div>
+      <div class="output-section">
+        <h4>Social Proof Hook</h4>
+        <div class="output-content" id="proof"></div>
+        <button class="copy-btn" onclick="copySection('proof')">Copy</button>
+      </div>
+      <div class="output-section">
+        <h4>Call to Action</h4>
+        <div class="output-content" id="cta"></div>
+        <button class="copy-btn" onclick="copySection('cta')">Copy</button>
+      </div>
+      <div class="output-section">
+        <h4>About Section</h4>
+        <div class="output-content" id="about"></div>
+        <button class="copy-btn" onclick="copySection('about')">Copy</button>
+      </div>
+    </div>
+
+    <p class="footer">Built by LaunchPage AI · <a href="mailto:hello@launchpageai.com" style="color:#6366f1;">Contact</a></p>
+  </div>
+
+  <script>
+    let currentOutput = {};
+
+    async function generateCopy() {
+      const btn = document.getElementById('generateBtn');
+      const loading = document.getElementById('loading');
+      const errorEl = document.getElementById('error');
+      const output = document.getElementById('output');
+
+      const offer = document.getElementById('offer').value.trim();
+      const audience = document.getElementById('audience').value.trim();
+      const benefit = document.getElementById('benefit').value.trim();
+      const tone = document.getElementById('tone').value;
+
+      if (!offer || !audience || !benefit) {
+        errorEl.textContent = 'Please fill in all fields.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      btn.disabled = true;
+      loading.style.display = 'block';
+      output.style.display = 'none';
+
+      try {
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ offer, audience, benefit, tone })
+        });
+
+        if (!response.ok) throw new Error('Generation failed. Please try again.');
+
+        const data = await response.json();
+        currentOutput = data;
+
+        document.getElementById('headline').textContent = data.headline;
+        document.getElementById('subheadline').textContent = data.subheadline;
+        document.getElementById('hero').textContent = data.hero;
+        document.getElementById('props').textContent = data.props;
+        document.getElementById('proof').textContent = data.proof;
+        document.getElementById('cta').textContent = data.cta;
+        document.getElementById('about').textContent = data.about;
+
+        output.style.display = 'block';
+      } catch (e) {
+        errorEl.textContent = e.message;
+        errorEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        loading.style.display = 'none';
+      }
+    }
+
+    function copySection(id) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text);
+    }
+  </script>
+</body>
+</html>
