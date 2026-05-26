@@ -1,6 +1,9 @@
 {
-  "framework": "express",
-  "buildCommand": "npm run build",
   "outputDirectory": ".",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "functions": {
+    "api/generate.js": {
+      "runtime": "nodejs22.x"
+    }
+  }
 }
